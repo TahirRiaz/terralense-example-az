@@ -10,7 +10,7 @@ output "resource_group_id" {
 
 output "aks_cluster_name" {
   description = "Name of the AKS cluster"
-  value       = module.aks.cluster_name
+  value       = module.aks.aks_name
 }
 
 output "aks_cluster_id" {
@@ -20,7 +20,7 @@ output "aks_cluster_id" {
 
 output "aks_fqdn" {
   description = "FQDN of the AKS cluster"
-  value       = module.aks.fqdn
+  value       = module.aks.cluster_fqdn
 }
 
 output "aks_node_resource_group" {
@@ -35,17 +35,17 @@ output "aks_kubelet_identity_object_id" {
 
 output "acr_id" {
   description = "ID of the Azure Container Registry"
-  value       = module.acr.container_registry_id
+  value       = azurerm_container_registry.acr.id
 }
 
 output "acr_name" {
   description = "Name of the Azure Container Registry"
-  value       = module.acr.container_registry_name
+  value       = azurerm_container_registry.acr.name
 }
 
 output "acr_login_server" {
   description = "Login server URL for the Azure Container Registry"
-  value       = module.acr.container_registry_login_server
+  value       = azurerm_container_registry.acr.login_server
 }
 
 output "key_vault_id" {
@@ -71,5 +71,5 @@ output "kube_config_raw" {
 
 output "get_credentials_command" {
   description = "Command to get AKS credentials"
-  value       = "az aks get-credentials --resource-group ${azurerm_resource_group.platform.name} --name ${module.aks.cluster_name}"
+  value       = "az aks get-credentials --resource-group ${azurerm_resource_group.platform.name} --name ${module.aks.aks_name}"
 }

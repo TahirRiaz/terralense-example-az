@@ -142,10 +142,10 @@ resource "azurerm_portal_dashboard" "main" {
         parts = [
           {
             position = {
-              x        = 0
-              y        = 0
-              colSpan  = 6
-              rowSpan  = 4
+              x       = 0
+              y       = 0
+              colSpan = 6
+              rowSpan = 4
             }
             metadata = {
               inputs = []

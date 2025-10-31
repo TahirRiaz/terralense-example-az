@@ -79,7 +79,7 @@ module "vnet" {
   ]
 
   subnet_service_endpoints = {
-    "snet-database" = ["Microsoft.Sql", "Microsoft.Storage"]
+    "snet-database"     = ["Microsoft.Sql", "Microsoft.Storage"]
     "snet-app-services" = ["Microsoft.Web", "Microsoft.Storage"]
   }
 

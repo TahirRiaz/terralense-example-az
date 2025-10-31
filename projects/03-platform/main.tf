@@ -65,16 +65,20 @@ resource "azurerm_resource_group" "platform" {
 }
 
 # Azure Container Registry
-module "acr" {
-  source  = "Azure/container-registry/azurerm"
-  version = "~> 1.0"
-
+resource "azurerm_container_registry" "acr" {
+  name                = "acr${local.project_name}${local.environment}${local.random_suffix}"
   resource_group_name = azurerm_resource_group.platform.name
   location            = azurerm_resource_group.platform.location
-  name                = "acr${local.project_name}${local.environment}${local.random_suffix}"
   sku                 = var.acr_sku
   admin_enabled       = false
-  georeplication_locations = var.acr_georeplication_enabled ? [var.acr_georeplication_location] : []
+
+  dynamic "georeplications" {
+    for_each = var.acr_georeplication_enabled ? [var.acr_georeplication_location] : []
+    content {
+      location = georeplications.value
+      tags     = local.common_tags
+    }
+  }
 
   tags = local.common_tags
 }
@@ -122,26 +126,26 @@ module "aks" {
   source  = "Azure/aks/azurerm"
   version = "~> 9.0"
 
-  resource_group_name         = azurerm_resource_group.platform.name
-  location                    = azurerm_resource_group.platform.location
-  cluster_name                = "aks-${local.project_name}-${local.environment}"
-  prefix                      = "aks${local.project_name}"
-  network_plugin              = "azure"
-  vnet_subnet_id              = local.subnet_ids.aks
-  os_disk_size_gb             = 50
-  sku_tier                    = var.aks_sku_tier
-  rbac_aad                    = true
-  rbac_aad_managed            = true
+  resource_group_name               = azurerm_resource_group.platform.name
+  location                          = azurerm_resource_group.platform.location
+  cluster_name                      = "aks-${local.project_name}-${local.environment}"
+  prefix                            = "aks${local.project_name}"
+  network_plugin                    = "azure"
+  vnet_subnet_id                    = local.subnet_ids.aks
+  os_disk_size_gb                   = 50
+  sku_tier                          = var.aks_sku_tier
+  rbac_aad                          = true
+  rbac_aad_managed                  = true
   role_based_access_control_enabled = true
-  private_cluster_enabled     = false
-  agents_size                 = var.aks_node_size
-  agents_count                = var.aks_node_count
-  agents_min_count            = var.aks_min_node_count
-  agents_max_count            = var.aks_max_node_count
-  enable_auto_scaling         = true
-  agents_pool_name            = "system"
-  agents_availability_zones   = ["1", "2", "3"]
-  agents_type                 = "VirtualMachineScaleSets"
+  private_cluster_enabled           = false
+  agents_size                       = var.aks_node_size
+  agents_count                      = var.aks_node_count
+  agents_min_count                  = var.aks_min_node_count
+  agents_max_count                  = var.aks_max_node_count
+  enable_auto_scaling               = true
+  agents_pool_name                  = "system"
+  agents_availability_zones         = ["1", "2", "3"]
+  agents_type                       = "VirtualMachineScaleSets"
 
   agents_labels = {
     "nodepool" = "system"
@@ -149,12 +153,14 @@ module "aks" {
 
   agents_tags = local.common_tags
 
-  network_policy                 = "azure"
-  net_profile_dns_service_ip     = "10.0.64.10"
-  net_profile_service_cidr       = "10.0.64.0/19"
+  network_policy             = "azure"
+  net_profile_dns_service_ip = "10.0.64.10"
+  net_profile_service_cidr   = "10.0.64.0/19"
 
-  log_analytics_workspace_enabled = true
-  log_analytics_workspace_id      = local.log_analytics_workspace_id
+  log_analytics_workspace = {
+    id   = local.log_analytics_workspace_id
+    name = local.log_analytics_workspace_name
+  }
 
   key_vault_secrets_provider_enabled = true
 
@@ -169,7 +175,7 @@ module "aks" {
 resource "azurerm_role_assignment" "aks_acr_pull" {
   principal_id                     = module.aks.kubelet_identity[0].object_id
   role_definition_name             = "AcrPull"
-  scope                            = module.acr.container_registry_id
+  scope                            = azurerm_container_registry.acr.id
   skip_service_principal_aad_check = true
 }
 
@@ -208,7 +214,7 @@ resource "azurerm_monitor_diagnostic_setting" "aks" {
 # Diagnostic settings for ACR
 resource "azurerm_monitor_diagnostic_setting" "acr" {
   name                       = "diag-acr-${local.project_name}-${local.environment}"
-  target_resource_id         = module.acr.container_registry_id
+  target_resource_id         = azurerm_container_registry.acr.id
   log_analytics_workspace_id = local.log_analytics_workspace_id
 
   enabled_log {

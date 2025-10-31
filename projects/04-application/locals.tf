@@ -7,9 +7,9 @@ locals {
   random_suffix = data.terraform_remote_state.foundation.outputs.random_suffix
 
   # Get values from monitoring layer
-  log_analytics_workspace_id                  = data.terraform_remote_state.monitoring.outputs.log_analytics_workspace_id
-  application_insights_instrumentation_key    = data.terraform_remote_state.monitoring.outputs.application_insights_instrumentation_key
-  application_insights_connection_string      = data.terraform_remote_state.monitoring.outputs.application_insights_connection_string
+  log_analytics_workspace_id               = data.terraform_remote_state.monitoring.outputs.log_analytics_workspace_id
+  application_insights_instrumentation_key = data.terraform_remote_state.monitoring.outputs.application_insights_instrumentation_key
+  application_insights_connection_string   = data.terraform_remote_state.monitoring.outputs.application_insights_connection_string
 
   # Get values from platform layer
   key_vault_id = data.terraform_remote_state.platform.outputs.key_vault_id

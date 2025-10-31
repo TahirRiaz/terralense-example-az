@@ -1,6 +1,6 @@
 # Terralense Azure Demo
 
-Production-grade Terraform repository for Azure with multi-project architecture and remote state references. Designed to showcase [Terralense](https://github.com/terralense) analysis capabilities.
+Production-grade Terraform repository for Azure with multi-project architecture and remote state references. Designed to showcase [Terralense](https://github.com/TahirRiaz/terralense) analysis capabilities.
 
 ## Overview
 
