@@ -1,0 +1,23 @@
+# Platform Project Configuration
+# Copy this file to terraform.tfvars and customize as needed
+
+# Terraform state configuration
+tfstate_storage_account_name = "tfstatexxxxxx"  # Use the output from foundation layer
+
+# Azure Container Registry configuration
+acr_sku                      = "Standard"
+acr_georeplication_enabled   = false
+acr_georeplication_location  = "westus"
+
+# AKS configuration
+aks_sku_tier       = "Standard"
+aks_node_size      = "Standard_D2s_v3"
+aks_node_count     = 2
+aks_min_node_count = 2
+aks_max_node_count = 5
+
+# Additional tags
+tags = {
+  CostCenter = "Engineering"
+  Owner      = "Platform Team"
+}

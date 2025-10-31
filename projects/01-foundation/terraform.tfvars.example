@@ -1,0 +1,19 @@
+# Foundation Project Configuration
+# Copy this file to terraform.tfvars and customize as needed
+
+project_name = "terralense"
+environment  = "demo"
+location     = "eastus"
+
+# Network Configuration
+vnet_address_space   = "10.0.0.0/16"
+subnet_aks           = "10.0.0.0/20"
+subnet_app_services  = "10.0.16.0/24"
+subnet_database      = "10.0.17.0/24"
+subnet_management    = "10.0.18.0/24"
+
+# Additional tags
+tags = {
+  CostCenter = "Engineering"
+  Owner      = "Platform Team"
+}

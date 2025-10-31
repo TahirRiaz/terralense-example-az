@@ -1,0 +1,19 @@
+# Monitoring Project Configuration
+# Copy this file to terraform.tfvars and customize as needed
+
+# Terraform state configuration
+tfstate_storage_account_name = "tfstatexxxxxx"  # Use the output from foundation layer
+
+# Log Analytics configuration
+log_analytics_sku  = "PerGB2018"
+log_retention_days = 30
+
+# Alert configuration
+alert_email_address = "admin@example.com"
+enable_alerts       = true
+
+# Additional tags
+tags = {
+  CostCenter = "Engineering"
+  Owner      = "Platform Team"
+}

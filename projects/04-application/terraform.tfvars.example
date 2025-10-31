@@ -1,0 +1,26 @@
+# Application Project Configuration
+# Copy this file to terraform.tfvars and customize as needed
+
+# Terraform state configuration
+tfstate_storage_account_name = "tfstatexxxxxx"  # Use the output from foundation layer
+
+# PostgreSQL configuration
+postgres_version        = "15"
+postgres_admin_username = "psqladmin"
+postgres_sku_name       = "B_Standard_B1ms"
+postgres_storage_mb     = 32768
+database_name           = "appdb"
+
+# Storage Account configuration
+storage_account_tier     = "Standard"
+storage_replication_type = "LRS"
+
+# App Service configuration
+app_service_sku      = "B2"
+app_service_always_on = true
+
+# Additional tags
+tags = {
+  CostCenter = "Engineering"
+  Owner      = "Application Team"
+}
