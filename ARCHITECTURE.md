@@ -1,6 +1,6 @@
 # Architecture Overview
 
-This document provides a detailed architecture overview of the Terralense Azure Demo infrastructure.
+This document provides a detailed architecture overview of the Terralens Azure Demo infrastructure.
 
 ## High-Level Architecture
 
@@ -86,7 +86,7 @@ This document provides a detailed architecture overview of the Terralense Azure 
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│ Virtual Network: vnet-terralense-demo (10.0.0.0/16)        │
+│ Virtual Network: vnet-terralens-demo (10.0.0.0/16)        │
 │                                                              │
 │  ┌────────────────────────────────────────────────────┐    │
 │  │ AKS Subnet (10.0.0.0/20)                           │    │
@@ -146,7 +146,7 @@ This document provides a detailed architecture overview of the Terralense Azure 
 │  ┌─────────────────────────────────────────────────┐    │
 │  │ Secret Management                               │    │
 │  │  ┌─────────────────────────────────────┐        │    │
-│  │  │ Key Vault: kv-terralense-demo       │        │    │
+│  │  │ Key Vault: kv-terralens-demo       │        │    │
 │  │  │  • DB Passwords                     │        │    │
 │  │  │  • API Keys                         │        │    │
 │  │  │  • Certificates                     │        │    │
@@ -195,7 +195,7 @@ This document provides a detailed architecture overview of the Terralense Azure 
      ▼
 ┌────────────────────┐
 │ App Service        │
-│ app-terralense-... │
+│ app-terralens-... │
 └────┬───────────────┘
      │
      ├─────────────────────────┐

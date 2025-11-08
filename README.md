@@ -1,6 +1,6 @@
-# Terralense Azure Demo
+# Terralens Azure Demo
 
-Production-grade Terraform repository for Azure with multi-project architecture and remote state references. Designed to showcase [Terralense](https://github.com/TahirRiaz/terralense) analysis capabilities.
+Production-grade Terraform repository for Azure with multi-project architecture and remote state references. Designed to showcase [Terralens](https://github.com/TahirRiaz/terralens) analysis capabilities.
 
 ## Overview
 
@@ -123,11 +123,11 @@ locals {
 ./scripts/destroy-all.sh    # Cleanup
 ```
 
-## Terralense
+## Terralens
 
 ```bash
-terralense analyze --path .
-terralense graph --output architecture.png
+terralens analyze --path .
+terralens graph --output architecture.png
 ```
 
 ## License

@@ -1,7 +1,7 @@
 # Foundation Project Configuration
 # Copy this file to terraform.tfvars and customize as needed
 
-project_name = "terralense"
+project_name = "terralens"
 environment  = "demo"
 location     = "eastus"
 

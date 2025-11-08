@@ -4,7 +4,7 @@
 set -e
 
 echo "============================================"
-echo "Terralense Azure Demo - Full Teardown"
+echo "Terralens Azure Demo - Full Teardown"
 echo "============================================"
 echo ""
 

@@ -11,7 +11,7 @@ variable "environment" {
 variable "repository" {
   description = "Repository name or URL"
   type        = string
-  default     = "terralense-example-az"
+  default     = "terralens-example-az"
 }
 
 variable "layer" {

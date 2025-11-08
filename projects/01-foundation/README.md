@@ -1,6 +1,6 @@
 # Foundation Layer
 
-This project establishes the foundational infrastructure for the Terralense Azure demo environment.
+This project establishes the foundational infrastructure for the Terralens Azure demo environment.
 
 ## Purpose
 

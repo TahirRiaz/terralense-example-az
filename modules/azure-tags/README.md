@@ -15,7 +15,7 @@ This module ensures consistent tagging across all Azure resources by:
 module "tags" {
   source = "../../modules/azure-tags"
 
-  project_name = "terralense"
+  project_name = "terralens"
   environment  = "demo"
   layer        = "application"
   cost_center  = "Engineering"

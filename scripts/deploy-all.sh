@@ -4,7 +4,7 @@
 set -e
 
 echo "============================================"
-echo "Terralense Azure Demo - Full Deployment"
+echo "Terralens Azure Demo - Full Deployment"
 echo "============================================"
 echo ""
 

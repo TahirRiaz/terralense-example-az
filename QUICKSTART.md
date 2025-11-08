@@ -1,6 +1,6 @@
 # Quick Start
 
-Get the Terralense Azure Demo running in ~25 minutes.
+Get the Terralens Azure Demo running in ~25 minutes.
 
 ## Prerequisites
 
@@ -14,8 +14,8 @@ Get the Terralense Azure Demo running in ~25 minutes.
 az login
 
 # 2. Clone
-git clone https://github.com/your-org/terralense-example-az.git
-cd terralense-example-az
+git clone https://github.com/your-org/terralens-example-az.git
+cd terralens-example-az
 
 # 3. Deploy (automated)
 ./scripts/deploy-all.sh
@@ -84,4 +84,4 @@ terraform init && terraform apply
 
 - **Explore**: See [ARCHITECTURE.md](ARCHITECTURE.md) for details
 - **Customize**: Edit `terraform.tfvars` files
-- **Analyze**: Run `terralense analyze --path .`
+- **Analyze**: Run `terralens analyze --path .`

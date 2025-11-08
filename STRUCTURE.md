@@ -1,9 +1,9 @@
 # Repository Structure
 
-Complete overview of the Terralense Azure Demo repository structure.
+Complete overview of the Terralens Azure Demo repository structure.
 
 ```
-terralense-example-az/
+terralens-example-az/
 │
 ├── .github/                              # GitHub specific files
 │   └── workflows/                        # GitHub Actions workflows
@@ -286,7 +286,7 @@ All resources are tagged with:
 - `Project`: Project name
 - `Environment`: Environment (dev/staging/prod/demo)
 - `ManagedBy`: "Terraform"
-- `Repository`: "terralense-example-az"
+- `Repository`: "terralens-example-az"
 - `Layer`: Infrastructure layer name
 - Custom tags from `terraform.tfvars`
 
@@ -296,13 +296,13 @@ Resources follow Azure naming best practices:
 
 | Resource Type | Pattern | Example |
 |--------------|---------|---------|
-| Resource Group | `rg-<project>-<workload>-<env>-<location>` | `rg-terralense-app-demo-eastus` |
-| Virtual Network | `vnet-<project>-<env>` | `vnet-terralense-demo` |
+| Resource Group | `rg-<project>-<workload>-<env>-<location>` | `rg-terralens-app-demo-eastus` |
+| Virtual Network | `vnet-<project>-<env>` | `vnet-terralens-demo` |
 | Subnet | `snet-<workload>` | `snet-aks` |
-| AKS Cluster | `aks-<project>-<env>` | `aks-terralense-demo` |
-| Storage Account | `st<project><env><suffix>` | `stterralensedemoabc123` |
-| Key Vault | `kv-<project>-<env>-<suffix>` | `kv-terralense-demo-abc123` |
-| App Service | `app-<project>-<env>-<suffix>` | `app-terralense-demo-abc123` |
+| AKS Cluster | `aks-<project>-<env>` | `aks-terralens-demo` |
+| Storage Account | `st<project><env><suffix>` | `stterralensdemoabc123` |
+| Key Vault | `kv-<project>-<env>-<suffix>` | `kv-terralens-demo-abc123` |
+| App Service | `app-<project>-<env>-<suffix>` | `app-terralens-demo-abc123` |
 
 ## Getting Started
 

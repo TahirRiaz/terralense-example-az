@@ -18,10 +18,10 @@ The module follows this general pattern:
 ```
 
 Examples:
-- Resource Group: `rg-terralense-app-demo-eastus`
-- Storage Account: `stterralensedemoabc123`
-- AKS Cluster: `aks-terralense-demo`
-- Key Vault: `kv-terralense-demo-abc123`
+- Resource Group: `rg-terralens-app-demo-eastus`
+- Storage Account: `stterralensdemoabc123`
+- AKS Cluster: `aks-terralens-demo`
+- Key Vault: `kv-terralens-demo-abc123`
 
 ## Usage
 
@@ -29,7 +29,7 @@ Examples:
 module "naming" {
   source = "../../modules/naming-convention"
 
-  project_name = "terralense"
+  project_name = "terralens"
   environment  = "demo"
   location     = "eastus"
   workload     = "app"

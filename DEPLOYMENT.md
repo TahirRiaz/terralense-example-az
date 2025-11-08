@@ -1,6 +1,6 @@
 # Deployment Guide
 
-This guide provides detailed instructions for deploying the Terralense Azure Demo infrastructure.
+This guide provides detailed instructions for deploying the Terralens Azure Demo infrastructure.
 
 ## Prerequisites
 
@@ -398,7 +398,7 @@ Run validation before deployment:
 
 ### Getting Help
 
-1. Check [GitHub Issues](https://github.com/your-org/terralense-example-az/issues)
+1. Check [GitHub Issues](https://github.com/your-org/terralens-example-az/issues)
 2. Review Terraform error messages carefully
 3. Check Azure Portal for resource status
 4. Enable debug logging:
@@ -441,7 +441,7 @@ terraform destroy
 
 ```bash
 # List resource groups
-az group list --query "[?contains(name, 'terralense')].name" -o table
+az group list --query "[?contains(name, 'terralens')].name" -o table
 
 # Delete any remaining resources
 az group delete --name <resource-group-name> --yes --no-wait
@@ -457,7 +457,7 @@ az consumption usage list --query "[].{Name:name.value, Cost:pretaxCost}" -o tab
 
 # Set up budget alerts
 az consumption budget create \
-  --budget-name terralense-demo-budget \
+  --budget-name terralens-demo-budget \
   --amount 300 \
   --time-grain Monthly
 ```
@@ -506,9 +506,9 @@ After deployment:
    - Enable caching
    - Optimize database queries
 
-5. **Analyze with Terralense**
+5. **Analyze with Terralens**
    ```bash
-   terralense analyze --path .
-   terralense graph --output architecture.png
-   terralense report --format html
+   terralens analyze --path .
+   terralens graph --output architecture.png
+   terralens report --format html
    ```

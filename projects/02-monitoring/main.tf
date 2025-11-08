@@ -65,7 +65,7 @@ resource "azurerm_application_insights" "main" {
 resource "azurerm_monitor_action_group" "main" {
   name                = "ag-${local.project_name}-${local.environment}"
   resource_group_name = azurerm_resource_group.monitoring.name
-  short_name          = "terralense"
+  short_name          = "terralens"
 
   email_receiver {
     name                    = "sendtoadmin"
@@ -153,7 +153,7 @@ resource "azurerm_portal_dashboard" "main" {
               settings = {
                 content = {
                   settings = {
-                    content = "## Terralense Demo Environment\n\nThis dashboard provides an overview of the demo infrastructure.\n\n**Environment**: ${local.environment}\n**Region**: ${local.location}"
+                    content = "## Terralens Demo Environment\n\nThis dashboard provides an overview of the demo infrastructure.\n\n**Environment**: ${local.environment}\n**Region**: ${local.location}"
                   }
                 }
               }

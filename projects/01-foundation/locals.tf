@@ -4,7 +4,7 @@ locals {
       Project     = var.project_name
       Environment = var.environment
       ManagedBy   = "Terraform"
-      Repository  = "terralense-example-az"
+      Repository  = "terralens-example-az"
       Layer       = "foundation"
     },
     var.tags
